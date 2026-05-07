@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Barber Style – Los mejores cortes y estilos para todas las edades. Reserva tu cita online." />
+  <meta name="keywords" content="barbería, cortes de cabello, barba, fade, peinados, Barber Style" />
+  <title>Barber Style | Barbería de Élite</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ══════════════════════════════════════════
+       CSS VARIABLES & RESET
+    ══════════════════════════════════════════ */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #9A7A2E;
+      --black: #0A0A0A;
+      --black-2: #111111;
+      --black-3: #1A1A1A;
+      --black-4: #242424;
+      --white: #F5F0E8;
+      --white-2: #EDE7D9;
+      --gray: #888888;
+      --gray-light: #CCCCCC;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Barlow', sans-serif;
+      --font-accent: 'Barlow Condensed', sans-serif;
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+    }
+
+    [data-theme="light"] {
+      --black: #F5F0E8;
+      --black-2: #EDE7D9;
+      --black-3: #E0D9CC;
+      --black-4: #D4CCBF;
+      --white: #0A0A0A;
+      --white-2: #1A1A1A;
+      --gray: #555555;
+      --gray-light: #444444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ══════════════════════════════════════════
+       SCROLLBAR
+    ══════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black-2); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ══════════════════════════════════════════
+       UTILITY
+    ══════════════════════════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .gold { color: var(--gold); }
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px 0 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-family: var(--font-accent);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════════════════
+       HEADER / NAV
+    ══════════════════════════════════════════ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--transition), padding var(--transition), backdrop-filter var(--transition);
+    }
+    #header.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    [data-theme="light"] #header.scrolled { background: rgba(245,240,232,0.92); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--black);
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text span:first-child {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .logo-text span:last-child {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    .theme-toggle:hover { background: rgba(201,168,76,0.1); }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100vh;
+      background: var(--black-2);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all var(--transition);
+    }
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(10,10,10,0.85) 40%, rgba(10,10,10,0.5) 100%),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 100px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-family: var(--font-accent);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      max-width: 700px;
+      animation: fadeInUp 0.9s 0.2s ease both;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-desc {
+      margin: 24px 0 40px;
+      color: var(--gray-light);
+      font-size: 1.1rem;
+      max-width: 480px;
+      animation: fadeInUp 0.9s 0.4s ease both;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s 0.6s ease both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 60px;
+      animation: fadeInUp 0.9s 0.8s ease both;
+    }
+    .hero-stat span:first-child {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-stat span:last-child {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: float 2s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      font-family: var(--font-accent);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    /* ══════════════════════════════════════════
+       CAROUSEL
+    ══════════════════════════════════════════ */
+    #carousel {
+      padding: 40px 0;
+      background: var(--black-2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .carousel-track {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-wrapper {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .carousel-slide {
+      flex: 0 0 calc(33.333% - 11px);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .carousel-slide:hover img { transform: scale(1.05); }
+    .carousel-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .carousel-slide-overlay span {
+      font-family: var(--font-accent);
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: var(--white-2);
+    }
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--black-4);
+      border: 1px solid var(--gray);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .carousel-dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+
+    /* ══════════════════════════════════════════
+       STYLES SECTION
+    ══════════════════════════════════════════ */
+    #estilos { background: var(--black); }
+    .styles-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      font-family: var(--font-accent);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+    }
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .style-card {
+      background: var(--black-3);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .style-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+      border-color: rgba(201,168,76,0.25);
+    }
+    .style-card-img {
+      position: relative;
+      aspect-ratio: 3/2;
+      overflow: hidden;
+    }
+    .style-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .style-card:hover .style-card-img img { transform: scale(1.07); }
+    .style-card-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .style-card-body { padding: 20px; }
+    .style-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .style-card-body p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .style-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .style-price {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ══════════════════════════════════════════
+       PRICING
+    ══════════════════════════════════════════ */
+    #precios { background: var(--black-2); }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pricing-table thead tr {
+      background: var(--gold);
+    }
+    .pricing-table thead th {
+      padding: 18px 24px;
+      text-align: left;
+      font-family: var(--font-accent);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .pricing-table tbody tr {
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      transition: background var(--transition);
+    }
+    .pricing-table tbody tr:hover { background: rgba(201,168,76,0.05); }
+    .pricing-table tbody tr:last-child { border-bottom: none; }
+    .pricing-table td {
+      padding: 20px 24px;
+      color: var(--gray-light);
+    }
+    .pricing-table td:first-child {
+      font-weight: 500;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pricing-table td:first-child i {
+      color: var(--gold);
+      width: 20px;
+    }
+    .price-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .duration-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold);
+      font-family: var(--font-accent);
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+
+    /* ══════════════════════════════════════════
+       APPOINTMENT FORM
+    ══════════════════════════════════════════ */
+    #agenda { background: var(--black); }
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .agenda-info h2 { margin-bottom: 8px; }
+    .agenda-info p { color: var(--gray); margin-bottom: 32px; }
+    .agenda-features { display: flex; flex-direction: column; gap: 16px; }
+    .agenda-feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .agenda-feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .agenda-feature-text strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+    .agenda-feature-text span { font-size: 0.85rem; color: var(--gray); }
+
+    .form-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 12px;
+      padding: 40px;
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-family: var(--font-accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--black-4);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--gold); }
+    .form-control.error { border-color: #e55; }
+    .form-control option { background: var(--black-3); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-error {
+      font-size: 0.8rem;
+      color: #e77;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+    .form-success {
+      display: none;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      color: var(--gold);
+      margin-top: 16px;
+    }
+    .form-success.show { display: block; }
+
+    /* ══════════════════════════════════════════
+       PRODUCTS
+    ══════════════════════════════════════════ */
+    #productos { background: var(--black-2); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--black-3);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-gold);
+    }
+    .product-img {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--black-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: var(--gold);
+      position: relative;
+    }
+    .product-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-accent);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 50px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .product-body { padding: 18px; }
+    .product-brand {
+      font-family: var(--font-accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-cart {
+      width: 36px; height: 36px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    .btn-cart:hover { background: var(--gold); color: var(--black); }
+
+    /* ══════════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════════ */
+    #testimonios { background: var(--black); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+    }
+    .testimonial-card:hover { border-color: rgba(201,168,76,0.25); }
+    .stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text {
+      color: var(--gray-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.3);
+    }
+    .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .author-info strong { display: block; font-size: 0.95rem; }
+    .author-info span { font-size: 0.8rem; color: var(--gray); }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: var(--black-2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      padding: 70px 0 50px;
+    }
+    .footer-brand p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin: 16px 0 24px;
+      max-width: 280px;
+      line-height: 1.8;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-size: 15px;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: var(--gray);
+      font-size: 0.9rem;
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .footer-contact-item i {
+      color: var(--gold);
+      font-size: 14px;
+      margin-top: 2px;
+      width: 16px;
+    }
+    .footer-contact-item span {
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .footer-map {
+      width: 100%;
+      height: 160px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 16px;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-map iframe { width: 100%; height: 100%; }
+    .footer-bottom {
+      border-top: 1px solid rgba(201,168,76,0.08);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       WHATSAPP BUTTON
+    ══════════════════════════════════════════ */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 999;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: pulse-green 2.5s ease-in-out infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+      animation: none;
+    }
+
+    /* ══════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════ */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .agenda-grid { grid-template-columns: 1fr; }
+      .agenda-info { order: 2; }
+      .form-card { order: 1; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-toggle { display: flex; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .carousel-slide { flex: 0 0 calc(100% - 0px); }
+      .pricing-table { display: block; overflow-x: auto; }
+      .form-row { grid-template-columns: 1fr; }
+      .styles-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .styles-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon"><i class="fas fa-cut"></i></div>
+        <div class="logo-text">
+          <span>Barber Style</span>
+          <span>Premium Barbershop</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#estilos">Estilos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#agenda">Citas</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="#agenda" class="btn btn-gold" style="padding:10px 22px;font-size:12px;">
+          <i class="fas fa-calendar"></i> Reservar
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#inicio" class="mobile-link">Inicio</a>
+  <a href="#estilos" class="mobile-link">Estilos</a>
+  <a href="#precios" class="mobile-link">Precios</a>
+  <a href="#agenda" class="mobile-link">Citas</a>
+  <a href="#productos" class="mobile-link">Productos</a>
+  <a href="#contacto" class="mobile-link">Contacto</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="inicio" style="position:relative;">
+  <div id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i> Barbería de Élite en tu Ciudad
+      </div>
+      <h1 class="hero-title">
+        Los mejores cortes<br>y estilos para <em>todas las edades</em>
+      </h1>
+      <p class="hero-desc">
+        Precisión, estilo y dedicación. Cada visita es una experiencia que va más allá de un simple corte.
+      </p>
+      <div class="hero-btns">
+        <a href="#agenda" class="btn btn-gold">
+          <i class="fas fa-calendar-check"></i> Reservar Cita
+        </a>
+        <a href="#estilos" class="btn btn-outline">
+          Ver Estilos
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span>+8K</span><span>Clientes Felices</span>
+        </div>
+        <div class="hero-stat">
+          <span>12</span><span>Años de Experiencia</span>
+        </div>
+        <div class="hero-stat">
+          <span>4.9★</span><span>Calificación</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CAROUSEL
+══════════════════════════════════════════ -->
+<section id="carousel">
+  <div class="container">
+    <div class="carousel-track">
+      <div class="carousel-wrapper" id="carouselWrapper">
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Barbería interior" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Ambiente Premium</span></div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Fade corte" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Cortes con Precisión</span></div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Barba" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Diseño de Barba</span></div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80" alt="Barbero trabajando" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Maestros del Estilo</span></div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1587909209111-5097ee578ec3?w=600&q=80" alt="Corte moderno" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Estilos Modernos</span></div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Productos" loading="lazy"/>
+          <div class="carousel-slide-overlay"><span>Productos Exclusivos</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-nav" id="carouselNav"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ESTILOS DE PEINADOS
+══════════════════════════════════════════ -->
+<section id="estilos" class="section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Nuestros Servicios</p>
+      <h2 class="section-title">Estilos de <span class="gold">Peinados</span></h2>
+      <p class="section-subtitle">Desde el corte más clásico hasta el estilo más moderno, tenemos el look perfecto para cada persona.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="styles-filter reveal">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="ninos">Niños</button>
+      <button class="filter-btn" data-filter="jovenes">Jóvenes</button>
+      <button class="filter-btn" data-filter="adultos">Adultos</button>
+      <button class="filter-btn" data-filter="mayores">Adultos Mayores</button>
+    </div>
+
+    <div class="styles-grid" id="stylesGrid">
+
+      <div class="style-card reveal" data-category="jovenes">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=80" alt="Fade" loading="lazy"/>
+          <span class="style-card-tag">Jóvenes</span>
+        </div>
+        <div class="style-card-body">
+          <h3>High Fade</h3>
+          <p>Degradado alto que define la línea del pelo con precisión milimétrica.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$25.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="jovenes">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1570360698392-3c2bcb2b7b6e?w=400&q=80" alt="Low Fade" loading="lazy"/>
+          <span class="style-card-tag">Jóvenes</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Low Fade</h3>
+          <p>Degradado bajo suave y sutil, ideal para un look profesional y elegante.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$22.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="jovenes">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=400&q=80" alt="Burst Fade" loading="lazy"/>
+          <span class="style-card-tag">Jóvenes</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Burst Fade</h3>
+          <p>Efecto radial alrededor de la oreja, moderno y muy solicitado.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$28.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="adultos">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1595152772835-219674b2a163?w=400&q=80" alt="Pompadour" loading="lazy"/>
+          <span class="style-card-tag">Adultos</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Pompadour</h3>
+          <p>Estilo clásico y sofisticado con volumen en la parte superior.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$30.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="adultos">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Corte clásico" loading="lazy"/>
+          <span class="style-card-tag">Adultos</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Corte Clásico</h3>
+          <p>Atemporal y siempre elegante. El corte que nunca pasa de moda.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$20.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="adultos">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=400&q=80" alt="Undercut" loading="lazy"/>
+          <span class="style-card-tag">Adultos</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Undercut</h3>
+          <p>Contraste marcado entre laterales cortos y parte superior abundante.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$26.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="jovenes adultos">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=400&q=80" alt="Buzz Cut" loading="lazy"/>
+          <span class="style-card-tag">Universal</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Buzz Cut</h3>
+          <p>Corte ultra corto, varonil y de bajo mantenimiento. Esencia masculina.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$15.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="jovenes">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1612299065617-c65b6f6d4c75?w=400&q=80" alt="Mullet moderno" loading="lazy"/>
+          <span class="style-card-tag">Tendencia</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Mullet Moderno</h3>
+          <p>Retro y actual a la vez. El mullet renovado que conquista las redes.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$32.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="ninos">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=400&q=80" alt="Corte niños" loading="lazy"/>
+          <span class="style-card-tag">Niños</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Corte Infantil</h3>
+          <p>Corte divertido y cómodo para los más pequeños de la casa.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$15.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-card reveal" data-category="mayores">
+        <div class="style-card-img">
+          <img src="https://images.unsplash.com/photo-1605497787580-8cb7b40ab6b1?w=400&q=80" alt="Corte adulto mayor" loading="lazy"/>
+          <span class="style-card-tag">Adultos Mayores</span>
+        </div>
+        <div class="style-card-body">
+          <h3>Corte Distinguido</h3>
+          <p>Elegancia y distinción para quienes llevan el tiempo con clase.</p>
+          <div class="style-card-footer">
+            <span class="style-price">$18.000</span>
+            <a href="#agenda" class="btn btn-outline" style="padding:8px 16px;font-size:12px;">Agendar</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRECIOS
+══════════════════════════════════════════ -->
+<section id="precios" class="section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Transparencia Total</p>
+      <h2 class="section-title">Tabla de <span class="gold">Precios</span></h2>
+      <p class="section-subtitle">Sin sorpresas. Precios claros por cada servicio que ofrecemos.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Precio</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><i class="fas fa-cut"></i> Corte Clásico</td>
+            <td><span class="price-val">$20.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 30 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-crown"></i> Corte Premium</td>
+            <td><span class="price-val">$35.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 45 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-beard"></i> Diseño de Barba</td>
+            <td><span class="price-val">$18.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 20 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-user-astronaut"></i> Corte + Barba</td>
+            <td><span class="price-val">$45.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 60 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-eye"></i> Diseño de Cejas</td>
+            <td><span class="price-val">$12.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 15 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-palette"></i> Tinte Capilar</td>
+            <td><span class="price-val">$55.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 90 min</span></td>
+          </tr>
+          <tr>
+            <td><i class="fas fa-spa"></i> Tratamiento Capilar</td>
+            <td><span class="price-val">$40.000</span></td>
+            <td><span class="duration-badge"><i class="far fa-clock"></i> 45 min</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     AGENDA DE CITAS
+══════════════════════════════════════════ -->
+<section id="agenda" class="section">
+  <div class="container">
+    <div class="agenda-grid">
+      <div class="agenda-info reveal">
+        <p class="section-label">Reservas Online</p>
+        <h2 class="section-title">Agenda tu <span class="gold">Cita</span></h2>
+        <p>Elige el día y la hora que mejor te convenga. Nuestros barberos te esperan con la mejor atención.</p>
+        <div class="gold-line"></div>
+        <div class="agenda-features">
+          <div class="agenda-feature">
+            <div class="agenda-feature-icon"><i class="fas fa-bolt"></i></div>
+            <div class="agenda-feature-text">
+              <strong>Confirmación Inmediata</strong>
+              <span>Recibes confirmación por WhatsApp</span>
+            </div>
+          </div>
+          <div class="agenda-feature">
+            <div class="agenda-feature-icon"><i class="fas fa-clock"></i></div>
+            <div class="agenda-feature-text">
+              <strong>Sin Esperas</strong>
+              <span>Tu turno te espera listo</span>
+            </div>
+          </div>
+          <div class="agenda-feature">
+            <div class="agenda-feature-icon"><i class="fas fa-redo"></i></div>
+            <div class="agenda-feature-text">
+              <strong>Cancelación Fácil</strong>
+              <span>Cambia tu cita hasta 2h antes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3><i class="fas fa-calendar-alt" style="color:var(--gold);margin-right:10px;"></i>Nueva Cita</h3>
+        <div id="appointmentForm">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input type="text" id="nombre" class="form-control" placeholder="Tu nombre completo" />
+            <div class="form-error" id="nombreError">Por favor ingresa tu nombre.</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha</label>
+              <input type="date" id="fecha" class="form-control" />
+              <div class="form-error" id="fechaError">Selecciona una fecha válida.</div>
+            </div>
+            <div class="form-group">
+              <label>Hora</label>
+              <select id="hora" class="form-control">
+                <option value="">Seleccionar</option>
+                <option>8:00 AM</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+              <div class="form-error" id="horaError">Selecciona una hora.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Servicio</label>
+            <select id="servicio" class="form-control">
+              <option value="">Seleccionar servicio</option>
+              <option>Corte Clásico – $20.000</option>
+              <option>Corte Premium – $35.000</option>
+              <option>Diseño de Barba – $18.000</option>
+              <option>Corte + Barba – $45.000</option>
+              <option>Diseño de Cejas – $12.000</option>
+              <option>Tinte Capilar – $55.000</option>
+              <option>Tratamiento Capilar – $40.000</option>
+            </select>
+            <div class="form-error" id="servicioError">Selecciona un servicio.</div>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono" class="form-control" placeholder="Ej: 3001234567" />
+            <div class="form-error" id="telefonoError">Ingresa un número válido de 10 dígitos.</div>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="agendarCita()">
+            <i class="fas fa-check-circle"></i> Agendar Cita
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle" style="font-size:1.5rem;margin-bottom:8px;display:block;"></i>
+            ¡Cita agendada con éxito! Te contactaremos por WhatsApp.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PRODUCTOS CAPILARES
+══════════════════════════════════════════ -->
+<section id="productos" class="section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Tienda Online</p>
+      <h2 class="section-title">Productos <span class="gold">Capilares</span></h2>
+      <p class="section-subtitle">Línea profesional para mantener tu estilo en casa como lo hace nuestro barbero.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80" alt="Cera para cabello" loading="lazy"/>
+          <span class="product-badge">TOP</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Barber Style</div>
+          <div class="product-name">Cera Mate Fuerte</div>
+          <div class="product-footer">
+            <span class="product-price">$28.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&q=80" alt="Shampoo" loading="lazy"/>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">ProHair</div>
+          <div class="product-name">Shampoo Profesional 500ml</div>
+          <div class="product-footer">
+            <span class="product-price">$35.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1585232350744-89ef8f0db4e5?w=400&q=80" alt="Aceite barba" loading="lazy"/>
+          <span class="product-badge">NUEVO</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">BeardLux</div>
+          <div class="product-name">Aceite de Barba Premium</div>
+          <div class="product-footer">
+            <span class="product-price">$42.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&q=80" alt="Gel fijador" loading="lazy"/>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">FixGel</div>
+          <div class="product-name">Gel Fijador Extra Fuerte</div>
+          <div class="product-footer">
+            <span class="product-price">$22.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img" style="font-size:3rem;background:var(--black-3);">
+          🪮
+        </div>
+        <div class="product-body">
+          <div class="product-brand">GoldComb</div>
+          <div class="product-name">Peine Profesional de Carbono</div>
+          <div class="product-footer">
+            <span class="product-price">$15.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1605497787580-8cb7b40ab6b1?w=400&q=80" alt="Pomada" loading="lazy"/>
+          <span class="product-badge">OFERTA</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">ClassicPomade</div>
+          <div class="product-name">Pomada Brillo Intenso</div>
+          <div class="product-footer">
+            <span class="product-price">$30.000</span>
+            <button class="btn-cart" onclick="addToCart(this)"><i class="fas fa-shopping-bag"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section id="testimonios" class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:50px;">
+      <p class="section-label">Lo que dicen nuestros clientes</p>
+      <h2 class="section-title">Opiniones <span class="gold">Reales</span></h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">El mejor corte que me he hecho en años. El barbero sabe exactamente qué hacer con tu tipo de pelo. El ambiente es increíble, definitivamente mi barbería fija.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Juan Carlos"/></div>
+          <div class="author-info"><strong>Juan Carlos Mejía</strong><span>Cliente desde 2019</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Llevé a mi hijo de 7 años y quedó encantado. Son muy pacientes con los niños y el resultado fue perfecto. Volvemos cada mes sin dudar.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Roberto"/></div>
+          <div class="author-info"><strong>Roberto Sánchez</strong><span>Cliente desde 2021</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">El diseño de barba que me hacen es simplemente el mejor. Saben respetar la forma de tu rostro y el resultado siempre es elegante y preciso.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/58.jpg" alt="Andrés"/></div>
+          <div class="author-info"><strong>Andrés Morales</strong><span>Cliente desde 2020</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p class="testimonial-text">Muy buenos profesionales. Me hicieron un Pompadour espectacular para mi graduación. El trato es excelente y los precios son más que justos.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Felipe"/></div>
+          <div class="author-info"><strong>Felipe Torres</strong><span>Cliente desde 2022</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">El sistema de citas online es súper cómodo. Llego y me atienden puntual. Los productos que venden también son de excelente calidad.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/71.jpg" alt="Luis"/></div>
+          <div class="author-info"><strong>Luis Herrera</strong><span>Cliente desde 2023</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Un espacio que combina modernidad y tradición. El ambiente oscuro y dorado transmite exclusividad. Es mi lugar favorito para renovar el estilo.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/88.jpg" alt="Diego"/></div>
+          <div class="author-info"><strong>Diego Ramírez</strong><span>Cliente desde 2018</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="contacto">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">
+          <div class="logo-icon"><i class="fas fa-cut"></i></div>
+          <div class="logo-text">
+            <span>Barber Style</span>
+            <span>Premium Barbershop</span>
+          </div>
+        </a>
+        <p>Ofrecemos la experiencia de barbería más completa de la ciudad. Precisión, estilo y confianza en cada visita.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#estilos">Estilos</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#agenda">Agendar Cita</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#testimonios">Opiniones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <ul>
+          <li><a href="#">Lunes – Viernes</a></li>
+          <li><a href="#" style="color:var(--gold);">8:00 AM – 7:00 PM</a></li>
+          <li><a href="#">Sábado</a></li>
+          <li><a href="#" style="color:var(--gold);">8:00 AM – 6:00 PM</a></li>
+          <li><a href="#">Domingo</a></li>
+          <li><a href="#" style="color:var(--gold);">10:00 AM – 3:00 PM</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Calle 72 #15-30, Bogotá, Colombia</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+57 300 123 4567</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>info@barberstyle.com</span>
+        </div>
+        <div class="footer-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.9124783!2d-74.0520!3d4.6533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sBogot%C3%A1!5e0!3m2!1ses!2sco!4v1680000000000!5m2!1ses!2sco"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Ubicación Barber Style">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>Barber Style</span>. Todos los derechos reservados.</p>
+      <p>Hecho con <span>♥</span> para los amantes del buen estilo.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Flotante -->
+<a href="https://wa.me/573001234567?text=Hola,%20quiero%20agendar%20una%20cita%20en%20Barber%20Style"
+   class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+  /* ── HEADER SCROLL ── */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  /* ── MOBILE MENU ── */
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav  = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuToggle.classList.remove('active');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── THEME TOGGLE ── */
+  const themeToggle = document.getElementById('themeToggle');
+  let isDark = true;
+  themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+    document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+  });
+
+  /* ── CAROUSEL ── */
+  const wrapper  = document.getElementById('carouselWrapper');
+  const navEl    = document.getElementById('carouselNav');
+  const slides   = wrapper.querySelectorAll('.carousel-slide');
+  let perView    = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+  let current    = 0;
+  const total    = Math.ceil(slides.length / perView);
+
+  function buildDots() {
+    navEl.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === current ? ' active' : '');
+      dot.addEventListener('click', () => goTo(i));
+      navEl.appendChild(dot);
+    }
+  }
+  function goTo(idx) {
+    current = idx;
+    const slideWidth = slides[0].offsetWidth + 16;
+    wrapper.style.transform = `translateX(-${current * slideWidth * perView}px)`;
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+  buildDots();
+
+  let autoSlide = setInterval(() => goTo((current + 1) % total), 4000);
+  wrapper.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  wrapper.addEventListener('mouseleave', () => { autoSlide = setInterval(() => goTo((current + 1) % total), 4000); });
+
+  window.addEventListener('resize', () => {
+    perView = window.innerWidth < 600 ? 1 : window.innerWidth < 900 ? 2 : 3;
+    buildDots();
+    goTo(0);
+  });
+
+  /* ── STYLES FILTER ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.style-card').forEach(card => {
+        const cat = card.dataset.category || '';
+        if (filter === 'all' || cat.includes(filter)) {
+          card.style.display = '';
+          card.style.animation = 'fadeInUp 0.4s ease both';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── APPOINTMENT FORM ── */
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('fecha').setAttribute('min', today);
+
+  function agendarCita() {
+    let valid = true;
+
+    const nombre = document.getElementById('nombre');
+    const fecha  = document.getElementById('fecha');
+    const hora   = document.getElementById('hora');
+    const servicio = document.getElementById('servicio');
+    const telefono = document.getElementById('telefono');
+
+    const showErr = (id, show) => {
+      document.getElementById(id).classList.toggle('show', show);
+    };
+    const markErr = (el, show) => el.classList.toggle('error', show);
+
+    if (!nombre.value.trim() || nombre.value.trim().length < 3) {
+      markErr(nombre, true); showErr('nombreError', true); valid = false;
+    } else { markErr(nombre, false); showErr('nombreError', false); }
+
+    if (!fecha.value) {
+      markErr(fecha, true); showErr('fechaError', true); valid = false;
+    } else { markErr(fecha, false); showErr('fechaError', false); }
+
+    if (!hora.value) {
+      markErr(hora, true); showErr('horaError', true); valid = false;
+    } else { markErr(hora, false); showErr('horaError', false); }
+
+    if (!servicio.value) {
+      markErr(servicio, true); showErr('servicioError', true); valid = false;
+    } else { markErr(servicio, false); showErr('servicioError', false); }
+
+    const telVal = telefono.value.replace(/\D/g,'');
+    if (telVal.length < 10) {
+      markErr(telefono, true); showErr('telefonoError', true); valid = false;
+    } else { markErr(telefono, false); showErr('telefonoError', false); }
+
+    if (valid) {
+      document.getElementById('formSuccess').classList.add('show');
+      nombre.value = ''; fecha.value = ''; hora.value = '';
+      servicio.value = ''; telefono.value = '';
+      setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 5000);
+    }
+  }
+
+  /* ── ADD TO CART ── */
+  function addToCart(btn) {
+    const icon = btn.querySelector('i');
+    icon.className = 'fas fa-check';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--black)';
+    setTimeout(() => {
+      icon.className = 'fas fa-shopping-bag';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 1800);
+  }
+
+  /* ── SMOOTH ACTIVE NAV LINK ── */
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
